@@ -18,6 +18,7 @@ public class OrdersController(AppDbContext db) : ControllerBase
         var order = Order.Create(request.CustomerName, request.TotalAmount);
 
         db.Orders.Add(order);
+        
         db.OutboxMessages.Add(OutboxMessage.From(
             new OrderPlaced(order.Id, order.CustomerName, order.TotalAmount, order.CreatedAt)));
         

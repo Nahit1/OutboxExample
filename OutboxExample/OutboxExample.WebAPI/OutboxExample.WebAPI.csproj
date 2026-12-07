@@ -28,4 +28,9 @@
         <ProjectReference Include="..\OutboxExample.Infrastructure\OutboxExample.Infrastructure.csproj" />
     </ItemGroup>
 
+    <!-- EF Core Design paketinin getirdigi Roslyn BuildHost klasorlerini derleme ciktisindan temizle -->
+    <Target Name="RemoveRoslynBuildHost" AfterTargets="Build">
+        <RemoveDir Directories="$(OutDir)BuildHost-net472;$(OutDir)BuildHost-netcore" />
+    </Target>
+
 </Project>

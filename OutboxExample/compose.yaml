@@ -1,19 +1,4 @@
 services:
-  outbox-worker:
-    image: outboxexample.worker
-    build:
-      context: .
-      dockerfile: OutboxExample.Worker/Dockerfile
-    environment:
-      DOTNET_ENVIRONMENT: Development
-      ConnectionStrings__Postgres: Host=postgres;Port=5432;Database=outbox_example;Username=outbox;Password=outbox
-      Kafka__BootstrapServers: kafka:19092
-    depends_on:
-      postgres:
-        condition: service_healthy
-      kafka:
-        condition: service_started
-
   postgres:
     image: postgres:17
     container_name: outbox-postgres
