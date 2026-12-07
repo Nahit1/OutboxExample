@@ -1,0 +1,11 @@
+@HostAddress = http://localhost:5272
+
+POST {{HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Ayse Yilmaz",
+  "totalAmount": 1250.50
+}
+
+###
